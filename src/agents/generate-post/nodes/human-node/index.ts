@@ -7,7 +7,7 @@ import {
   getNextSaturdayDate,
   parseDateResponse,
 } from "../../../../utils/date.js";
-import { routeResponse } from "./route-response.js";
+import { routeResponse } from "../../../shared/nodes/route-response.js";
 
 interface ConstructDescriptionArgs {
   unknownResponseDescription: string;
