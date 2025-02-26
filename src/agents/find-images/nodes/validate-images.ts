@@ -1,7 +1,7 @@
 import { ChatVertexAI } from "@langchain/google-vertexai-web";
 import { FindImagesAnnotation } from "../find-images-graph.js";
 import { chunkArray, imageUrlToBuffer, isValidUrl } from "../../utils.js";
-import { getImageMessageContents } from "../utils.js";
+import { getImageMessageContents } from "../../../utils/image-message.js";
 
 const VALIDATE_IMAGES_PROMPT = `You are an advanced AI assistant tasked with validating image options for a social media post.
 Your goal is to identify which images from a given set are relevant to the post, based on the content of the post and an associated marketing report.
