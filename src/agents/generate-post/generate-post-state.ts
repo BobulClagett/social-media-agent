@@ -72,6 +72,9 @@ export const GeneratePostAnnotation = Annotation.Root({
   }),
 });
 
+export type GeneratePostState = typeof GeneratePostAnnotation.State;
+export type GeneratePostUpdate = typeof GeneratePostAnnotation.Update;
+
 export const GeneratePostInputAnnotation = Annotation.Root({
   /**
    * The links to use to generate a post.
@@ -95,4 +98,9 @@ export const GeneratePostConfigurableAnnotation = Annotation.Root({
     reducer: (_state, update) => update,
     default: () => false,
   }),
+  /**
+   * The original graph that started the "generate-post" graph
+   * run. Undefined if the graph was started directly.
+   */
+  origin: Annotation<string | undefined>,
 });
