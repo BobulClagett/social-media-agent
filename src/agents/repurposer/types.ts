@@ -1,28 +1,6 @@
 import { Annotation, END } from "@langchain/langgraph";
-import { DateType } from "../types.js";
+import { AdditionalContext, DateType, RepurposedPost } from "../types.js";
 import { DEFAULT_POST_QUANTITY } from "../ingest-repurposed-data/constants.js";
-
-export type RepurposedPost = {
-  /**
-   * The content of the specific post.
-   */
-  content: string;
-  /**
-   * The index of the post in the series.
-   */
-  index: number;
-};
-
-export type AdditionalContext = {
-  /**
-   * The string content from the link.
-   */
-  content: string;
-  /**
-   * The link from which the content was extracted.
-   */
-  link: string;
-};
 
 export type Image = { imageUrl: string; mimeType: string; index: number };
 
@@ -114,6 +92,7 @@ export const RepurposerGraphAnnotation = Annotation.Root({
 });
 
 export type RepurposerState = typeof RepurposerGraphAnnotation.State;
+export type RepurposerUpdate = typeof RepurposerGraphAnnotation.Update;
 
 export const RepurposerInputAnnotation = Annotation.Root({
   /**
